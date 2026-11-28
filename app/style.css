@@ -1,0 +1,113 @@
+/* DataNusa — original design. System fonts only, no external assets. */
+:root {
+  --ink: #14312e; --muted: #5c6f6b; --teal: #0e6b5c; --teal-dark: #0a4f44;
+  --amber: #d98e1f; --red: #b3402e; --paper: #f7f5ef; --card: #fff;
+  --line: #dfe7e3; --soft: #eef4f1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--paper); line-height: 1.5; font-size: 17px; }
+a { color: var(--teal); }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; }
+h2 { font-size: 25px; margin: 0 0 6px; }
+h3 { font-size: 19px; margin: 0 0 8px; }
+.lede { font-size: 19px; color: var(--muted); max-width: 62ch; margin: 0 0 8px; }
+.sec-head { margin: 0 0 16px; }
+.sec-head p { color: var(--muted); margin: 0; max-width: 70ch; }
+.fine { font-size: 14px; color: var(--muted); }
+
+/* Header */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--teal-dark); color: #fff; }
+.topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.brand { font-weight: 800; font-size: 21px; color: #fff; text-decoration: none; letter-spacing: .2px; }
+.brand b { color: var(--amber); }
+.brand-sub { font-size: 13px; color: #bcd8d1; display: block; font-weight: 400; }
+.topbar nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.topbar nav a { color: #e6f0ec; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 15px; }
+.topbar nav a:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+/* Layout */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+.hero { background: var(--teal); color: #fff; }
+.hero-inner { max-width: 1180px; margin: 0 auto; padding: 34px 20px 30px; }
+.hero h1 { color: #fff; }
+.hero .lede { color: #d5e8e2; }
+.hero .src { color: #bcd8d1; font-size: 14px; margin: 0; }
+section { padding-top: 34px; scroll-margin-top: 84px; }
+#infl-card { scroll-margin-top: 84px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid2 .card h3 { margin-bottom: 4px; }
+
+/* KPI cards */
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: -22px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--teal);
+  border-radius: 10px; padding: 14px 16px; }
+.kpi:nth-child(3) { border-top-color: var(--amber); }
+.kpi:nth-child(4) { border-top-color: var(--red); }
+.kpi-label { font-size: 14px; color: var(--muted); font-weight: 600; }
+.kpi-value { font-size: 30px; font-weight: 800; line-height: 1.2; margin: 4px 0 2px; }
+.kpi-note { font-size: 13px; font-weight: 700; color: var(--teal); }
+.kpi-detail { font-size: 13px; color: var(--muted); }
+
+/* Tables */
+.controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+.controls input[type="search"], .controls select { font: inherit; font-size: 15px; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); min-width: 220px; }
+.controls .count { font-size: 14px; color: var(--muted); margin-left: auto; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th.left, td.left { text-align: left; }
+th { background: var(--soft); font-size: 14px; }
+th[data-sort] { cursor: pointer; }
+th[data-sort]:hover { color: var(--teal); }
+tbody tr:hover { background: #f4f8f6; }
+.empty { text-align: center; color: var(--muted); padding: 22px !important; }
+.bar { display: inline-block; height: 12px; background: var(--teal); border-radius: 3px; vertical-align: middle; }
+.bartrack { display: block; width: 150px; background: var(--soft); border-radius: 3px; }
+
+/* Regions */
+.reg-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; align-items: start; }
+.reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.prov { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 9px;
+  padding: 10px 12px; cursor: pointer; font: inherit; color: var(--ink); display: block; width: 100%; }
+.prov:hover { border-color: var(--teal); }
+.prov.active { border: 2px solid var(--teal); background: var(--soft); padding: 9px 11px; }
+.prov-name { display: block; font-weight: 700; font-size: 15px; }
+.prov-meta { display: block; font-size: 13px; color: var(--muted); }
+.prov-cap { display: block; font-size: 13px; color: var(--teal); }
+.detail { position: sticky; top: 70px; }
+.detail dl { margin: 0; }
+.detail dl div { display: flex; justify-content: space-between; gap: 14px;
+  padding: 8px 0; border-bottom: 1px solid var(--line); }
+.detail dt { color: var(--muted); font-size: 14px; }
+.detail dd { margin: 0; font-weight: 700; text-align: right; }
+
+/* Sources */
+.sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sources-grid ul { margin: 6px 0; padding-left: 20px; }
+.sources-grid li { margin-bottom: 6px; }
+footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 18px 0 8px;
+  font-size: 14px; color: var(--muted); }
+
+/* Phone layout */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  h1 { font-size: 27px; }
+  h2 { font-size: 22px; }
+  .topbar-inner { gap: 8px; padding: 10px 14px; }
+  .topbar nav { margin-left: 0; }
+  .topbar nav a { padding: 6px 8px; font-size: 14px; }
+  .wrap { padding: 0 14px 30px; }
+  .hero-inner { padding: 24px 14px; }
+  .kpis { grid-template-columns: 1fr 1fr; margin-top: -14px; }
+  .kpi-value { font-size: 25px; }
+  .grid2, .sources-grid, .reg-layout { grid-template-columns: 1fr; }
+  .reg-grid { grid-template-columns: 1fr 1fr; }
+  .detail { position: static; }
+  .card { padding: 14px; }
+  section, #infl-card { scroll-margin-top: 132px; }
+}

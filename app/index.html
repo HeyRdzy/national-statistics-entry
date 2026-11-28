@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataNusa — Indonesia in Numbers | National Statistics 2024</title>
+<meta name="description" content="Indonesia's key statistics in one place: population, GDP, inflation, unemployment, poverty and all 38 provinces. Figures from BPS (Statistics Indonesia), 2024.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#overview">Data<b>Nusa</b><span class="brand-sub">Statistik Indonesia · BPS 2024</span></a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#population">Population</a>
+      <a href="#economy">Economy</a>
+      <a href="#regions">Regions</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Indonesia in numbers</h1>
+    <p class="lede">One page for the figures people actually look up: how many Indonesians there are,
+      how fast the economy grows, what prices and jobs are doing, and how every province compares.</p>
+    <p class="src">All figures: BPS — Statistics Indonesia, 2024 publications. Rounded; see Sources for definitions.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="overview" aria-labelledby="ov-h">
+    <div class="kpis" id="kpis"></div>
+    <div class="sec-head" style="margin-top:26px">
+      <h2 id="ov-h">Overview</h2>
+      <p>Five years at a glance. Population keeps rising by about 3 million a year; growth has held
+        above 5% since the 2022 rebound, while inflation fell back to 1.57% in 2024.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Population, 2020–2024 (millions)</h3>
+        <div id="pop-chart"></div>
+        <p class="fine">BPS mid-year estimates. 2020 is the census year (270.2 million).</p></div>
+      <div class="card"><h3>Real GDP growth, 2020–2024 (%)</h3>
+        <div id="gdp-chart"></div>
+        <p class="fine">Year-on-year real GDP growth, BPS. 2020 shows the pandemic contraction (−2.07%).</p></div>
+    </div>
+  </section>
+
+  <section id="population" aria-labelledby="pop-h">
+    <div class="sec-head">
+      <h2 id="pop-h">Population — the 10 largest provinces</h2>
+      <p>More than half of all Indonesians live on Java. West Java alone (50.3 million) is larger than
+        most countries. Search the table, or click a column heading to sort it.</p>
+    </div>
+    <div class="card">
+      <div class="controls">
+        <input type="search" id="pop-search" placeholder="Search provinces…" aria-label="Search provinces">
+        <span class="count" id="pop-count"></span>
+      </div>
+      <div class="table-wrap" id="pop-table-wrap">
+        <table>
+          <thead><tr>
+            <th data-sort="rank">#</th>
+            <th data-sort="name" class="left">Province</th>
+            <th data-sort="capital" class="left">Capital</th>
+            <th data-sort="pop">Population (jt)</th>
+            <th data-sort="density">Density /km²</th>
+          </tr></thead>
+          <tbody id="pop-table"></tbody>
+        </table>
+      </div>
+      <p class="fine">Population: BPS 2024 mid-year estimates. Density = population ÷ land area.</p>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Largest provinces by population (millions)</h3>
+      <div id="pop-hbar"></div></div>
+  </section>
+
+  <section id="economy" aria-labelledby="eco-h">
+    <div class="sec-head">
+      <h2 id="eco-h">Economy</h2>
+      <p>Manufacturing is the largest slice of GDP (18.7%), ahead of trade and agriculture.
+        Use the year range below to re-draw the inflation and unemployment lines.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>GDP by sector, 2024 (% of GDP)</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th class="left">Sector</th><th>Share</th><th class="left">Bar</th></tr></thead>
+          <tbody id="sector-table"></tbody>
+        </table></div>
+        <p class="fine">Shares at current prices, BPS 2024. “Other services” covers the remaining sectors.</p></div>
+      <div class="card"><h3>Sectors compared (% of GDP)</h3>
+        <div id="sector-chart"></div>
+        <p class="fine">Manufacturing, trade and agriculture together make up about 44% of GDP.</p></div>
+    </div>
+    <div class="card" id="infl-card" style="margin-top:18px">
+      <h3>Inflation &amp; unemployment, 2020–2024</h3>
+      <div class="controls">
+        <label for="range-from">From <select id="range-from">
+          <option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option>
+        </select></label>
+        <label for="range-to">to <select id="range-to">
+          <option>2020</option><option>2021</option><option>2022</option><option>2023</option><option selected>2024</option>
+        </select></label>
+        <span class="count" id="range-label"></span>
+      </div>
+      <div class="grid2">
+        <div><h3 style="font-size:16px">Inflation, CPI calendar year (%)</h3><div id="infl-chart"></div></div>
+        <div><h3 style="font-size:16px">Unemployment rate, August (%)</h3><div id="unemp-chart"></div></div>
+      </div>
+      <p class="fine">Inflation spiked to 5.51% in 2022, then fell to 1.57% in 2024. Unemployment has fallen
+        every year since the 2020 peak of 7.07%. Source: BPS.</p>
+    </div>
+  </section>
+
+  <section id="regions" aria-labelledby="reg-h">
+    <div class="sec-head">
+      <h2 id="reg-h">Regions — all 38 provinces</h2>
+      <p>Search, sort, then click any province for its detail: population, share of Indonesia,
+        land area and density. The four Papuan provinces created in 2022 are included.</p>
+    </div>
+    <div class="controls">
+      <input type="search" id="reg-search" placeholder="Search province or capital…" aria-label="Search provinces or capitals">
+      <select id="reg-sort" aria-label="Sort provinces">
+        <option value="pop:-1">Largest first</option>
+        <option value="pop:1">Smallest first</option>
+        <option value="name:1">Name A–Z</option>
+        <option value="name:-1">Name Z–A</option>
+        <option value="density:-1">Densest first</option>
+        <option value="area:-1">Largest area first</option>
+      </select>
+      <span class="count" id="reg-count"></span>
+    </div>
+    <div class="reg-layout">
+      <div class="reg-grid" id="reg-grid"></div>
+      <div class="card detail" id="reg-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="sources" aria-labelledby="src-h">
+    <div class="sec-head">
+      <h2 id="src-h">Sources &amp; methodology</h2>
+      <p>Every figure on this page comes from one source, so it can be checked in one place.</p>
+    </div>
+    <div class="sources-grid">
+      <div class="card"><h3>Source</h3>
+        <p><strong>BPS — Statistics Indonesia</strong> (Badan Pusat Statistik), the government agency
+          that publishes Indonesia's official statistics. Figures here are from its 2024 releases:
+          population estimates, national accounts (GDP), consumer prices, labour-force survey (Sakernas,
+          August) and poverty statistics (September).</p>
+        <p class="fine">This site is an independent presentation of public BPS figures. It is not
+          affiliated with BPS and does not copy any BPS publication's design or text.</p></div>
+      <div class="card"><h3>What each figure means</h3>
+        <ul>
+          <li><strong>Population:</strong> mid-year estimate; 2020 is the census count (270.2 million).</li>
+          <li><strong>GDP growth:</strong> real (constant-price) GDP, year on year.</li>
+          <li><strong>Inflation:</strong> consumer price index, calendar-year change.</li>
+          <li><strong>Unemployment:</strong> open unemployment rate (TPT), August survey.</li>
+          <li><strong>Poverty:</strong> share of people below the national poverty line, September.</li>
+          <li><strong>Density:</strong> population ÷ land area, computed from the figures shown.</li>
+        </ul>
+        <p class="fine">Figures are rounded to one decimal or two as shown; province populations
+          rounded to 0.1 million may not sum exactly to the national total.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    DataNusa — an original, independent statistics page for Indonesia. Figures: BPS (Statistics Indonesia), 2024.
+    Built as a static site: no tracking, no network requests, works offline.
+  </footer>
+</main>
+</body>
+</html>
